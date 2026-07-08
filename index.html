@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIエージェントを自分で作る｜Claude Code導入セッション 90分¥5,000</title>
+  <meta name="description" content="パソコン1台でAIエージェントを自分で作れるようになる。個人事業主・中小企業経営者向け90分個別Zoom体験セッション。¥5,000（税込）">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --gray: #6b7280;
+      --light: #f4f4f5;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --gold: #d97706;
+      --border: #e5e7eb;
+      --max-w: 680px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ヘッダーバー */
+    .top-bar {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .top-bar span {
+      color: #fbbf24;
+    }
+
+    /* ヒーロー */
+    .hero {
+      padding: 48px 0 32px;
+      text-align: center;
+    }
+
+    .hero .eyebrow {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 4px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 5vw, 38px);
+      font-weight: 900;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero .sub {
+      color: var(--gray);
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+
+    /* VSL エリア */
+    .vsl-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 */
+      background: #111;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+
+    /* 動画差し込み時はこのiframeを有効化 */
+    .vsl-wrap iframe,
+    .vsl-wrap video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .vsl-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+      gap: 12px;
+    }
+
+    .vsl-placeholder .play-icon {
+      width: 64px;
+      height: 64px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vsl-placeholder .play-icon::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      border-left: 20px solid rgba(255,255,255,0.7);
+      margin-left: 4px;
+    }
+
+    /* タイムドCTAボタン（JS制御） */
+    #timed-cta {
+      display: none;
+      margin-bottom: 40px;
+    }
+
+    /* 常時CTAエリア */
+    .cta-block {
+      background: var(--black);
+      border-radius: 16px;
+      padding: 32px 28px;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .cta-block .seats {
+      background: #ef4444;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 100px;
+      display: inline-block;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .cta-block h2 {
+      color: white;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .cta-block .price {
+      color: #fbbf24;
+      font-size: 32px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .cta-block .price-note {
+      color: rgba(255,255,255,0.5);
+      font-size: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn-cta {
+      display: block;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 16px 32px;
+      border-radius: 12px;
+      letter-spacing: 0.02em;
+      transition: background 0.15s;
+      margin-bottom: 12px;
+    }
+
+    .btn-cta:hover { background: var(--accent-dark); }
+
+    .cta-block .guarantee {
+      color: rgba(255,255,255,0.45);
+      font-size: 12px;
+    }
+
+    /* セクション共通 */
+    section {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    section h2 {
+      font-size: clamp(20px, 4vw, 26px);
+      font-weight: 800;
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    /* 課題提起 */
+    .problems ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .problems li {
+      background: var(--light);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .problems li::before {
+      content: '✗';
+      color: #ef4444;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* 得られること */
+    .gains ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gains li {
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      font-size: 15px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .gains li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* セッション詳細 */
+    .details-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .details-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .details-table td {
+      padding: 12px 0;
+      vertical-align: top;
+    }
+
+    .details-table td:first-child {
+      color: var(--gray);
+      width: 30%;
+      font-weight: 600;
+    }
+
+    /* 次のステップ */
+    .next-step-box {
+      background: #eff6ff;
+      border-radius: 12px;
+      padding: 20px 22px;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .next-step-box strong {
+      display: block;
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    /* LINEオープンチャット誘導 */
+    .line-section {
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .btn-line {
+      display: inline-block;
+      background: #06c755;
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 14px 36px;
+      border-radius: 100px;
+      letter-spacing: 0.02em;
+      transition: background 0.15s;
+    }
+
+    .btn-line:hover { background: #05b34b; }
+
+    .line-note {
+      color: var(--gray);
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    /* フッター */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      color: var(--gray);
+      font-size: 12px;
+    }
+
+    /* スマホ調整 */
+    @media (max-width: 480px) {
+      .cta-block { padding: 24px 20px; }
+      .btn-cta { font-size: 15px; padding: 14px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span>残り3席</span>｜今月中の方限定：90分体験セッション特別価格
+  </div>
+
+  <div class="container">
+
+    <!-- ヒーロー -->
+    <div class="hero">
+      <span class="eyebrow">Claude Code 体験セッション</span>
+      <h1>パソコン1台で、<br><em>AIエージェントを<br>自分で作れる</em>ようになる</h1>
+      <p class="sub">個人事業主・中小企業経営者のための90分 個別Zoom</p>
+
+      <!-- VSLエリア（後で動画を差し込む） -->
+      <div class="vsl-wrap" id="vsl-container">
+        <!--
+          ▼ 動画差し込み時はこのコメントを外してください ▼
+          YouTube: <iframe src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1" allowfullscreen></iframe>
+          自前mp4: <video src="YOUR_VIDEO.mp4" controls autoplay></video>
+        -->
+        <div class="vsl-placeholder">
+          <div class="play-icon"></div>
+          <p>セッション紹介動画（準備中）</p>
+        </div>
+      </div>
+
+      <!-- タイムドCTAボタン：動画再生3分後に表示 -->
+      <div id="timed-cta">
+        <a class="btn-cta" href="STRIPE_PAYMENT_LINK_PLACEHOLDER" id="timed-cta-btn">
+          今すぐ申し込む → ¥5,000（税込）
+        </a>
+      </div>
+    </div>
+
+    <!-- 課題提起 -->
+    <section class="problems">
+      <h2>こんな悩みありませんか？</h2>
+      <ul>
+        <li>AIを使いたいけど、何から始めたらいいかわからない</li>
+        <li>ChatGPTは試したけど、業務に使いこなせていない</li>
+        <li>「AIエージェント」という言葉は聞くが、自分には無縁だと思っている</li>
+        <li>AIツールを導入するお金と時間が惜しい</li>
+      </ul>
+    </section>
+
+    <!-- 解決策 -->
+    <section class="gains">
+      <h2>90分で、ここまで変わります</h2>
+      <ul>
+        <li>Claude Codeの基本セットアップを一緒に完了できる</li>
+        <li>AIエージェントが「自分の代わりに仕事する」仕組みを体験できる</li>
+        <li>自社の課題に合わせたAI活用の方向性が明確になる</li>
+        <li>「やってみる」から「動いている」状態に変わる</li>
+      </ul>
+    </section>
+
+    <!-- セッション詳細 -->
+    <section>
+      <h2>セッション詳細</h2>
+      <table class="details-table">
+        <tr>
+          <td>形式</td>
+          <td>個別Zoom（1対1）</td>
+        </tr>
+        <tr>
+          <td>時間</td>
+          <td>90分</td>
+        </tr>
+        <tr>
+          <td>料金</td>
+          <td>¥5,000（税込）</td>
+        </tr>
+        <tr>
+          <td>対象</td>
+          <td>個人事業主・中小企業経営者・AIを活用したい方</td>
+        </tr>
+        <tr>
+          <td>必要環境</td>
+          <td>Claudeが使えるパソコン1台（Mac/Windows可）</td>
+        </tr>
+        <tr>
+          <td>次のステップ</td>
+          <td>2週間後フォロー面談あり</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 次のステップ -->
+    <section>
+      <h2>セッション後のロードマップ</h2>
+      <div class="next-step-box">
+        <strong>Phase 1</strong>
+        体験セッション（90分・¥5,000）でAIエージェントを動かす体験
+        <br><br>
+        <strong>Phase 2</strong>
+        2週間後フォロー面談で「本格導入」の相談
+        <br><br>
+        <strong>Phase 3（任意）</strong>
+        エリートプラン（月額10〜30万）で継続サポート
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-block">
+      <span class="seats">残り3席</span>
+      <h2>まずは体験してみてください</h2>
+      <div class="price">¥5,000</div>
+      <p class="price-note">税込 / 90分 / 個別Zoom</p>
+      <a class="btn-cta" href="STRIPE_PAYMENT_LINK_PLACEHOLDER" id="main-cta-btn">
+        今すぐ申し込む
+      </a>
+      <p class="guarantee">決済はStripe（クレジットカード）で安全に処理されます</p>
+    </div>
+
+    <!-- LINEオープンチャット誘導 -->
+    <section class="line-section">
+      <h2>決済完了後はこちらへ</h2>
+      <p style="color:var(--gray);font-size:14px;margin-bottom:20px;">
+        申し込み完了後、LINEオープンチャットにご参加ください。<br>日程調整・事前情報共有を行います。
+      </p>
+      <a class="btn-line" href="LINE_OPENCHAT_URL_PLACEHOLDER">
+        LINEオープンチャットに参加する
+      </a>
+      <p class="line-note">参加無料・退出自由</p>
+    </section>
+
+  </div><!-- /container -->
+
+  <footer>
+    <div class="container">
+      © 2026 SIZEN Inc. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // ===========================
+    // タイムドCTAボタン
+    // 動画再生開始から3分（180秒）後にボタンを表示
+    // ===========================
+    (function() {
+      var shown = false;
+      var DELAY_MS = 3 * 60 * 1000; // 3分 = 180,000ms
+
+      function showTimedCta() {
+        if (shown) return;
+        shown = true;
+        var el = document.getElementById('timed-cta');
+        if (el) {
+          el.style.display = 'block';
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+
+      // タイマー起動（ページロード基準）
+      var timer = setTimeout(showTimedCta, DELAY_MS);
+
+      // ===========================
+      // 動画再生連動（YouTube iframe APIを使う場合）
+      // 動画差し込み時は以下のコメントを外してください
+      // ===========================
+      /*
+      window.onYouTubeIframeAPIReady = function() {
+        var player = new YT.Player('yt-player', {
+          events: {
+            onStateChange: function(event) {
+              // 再生開始時にタイマーをリセット
+              if (event.data === YT.PlayerState.PLAYING) {
+                clearTimeout(timer);
+                timer = setTimeout(showTimedCta, DELAY_MS);
+              }
+            }
+          }
+        });
+      };
+      */
+
+      // 開発/テスト用: URLパラメータ ?show_cta=1 で即表示
+      if (window.location.search.includes('show_cta=1')) {
+        showTimedCta();
+      }
+    })();
+  </script>
+
+</body>
+</html>
