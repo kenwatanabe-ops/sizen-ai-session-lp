@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>受け取り完了｜SIZEN Claude Codeセッション</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --gray: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --green: #16a34a;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background: #f9fafb;
+      color: var(--black);
+      line-height: 1.7;
+      font-size: 15px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 40px 32px;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    .icon {
+      width: 64px;
+      height: 64px;
+      background: #dcfce7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 28px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .sub {
+      color: var(--gray);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .btn-dl {
+      display: block;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 16px 28px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      transition: background 0.15s;
+    }
+
+    .btn-dl:hover { background: #1d4ed8; }
+
+    .btn-back {
+      display: block;
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 10px;
+      border-radius: 8px;
+      transition: color 0.15s;
+    }
+
+    .btn-back:hover { color: var(--black); }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 28px 0;
+    }
+
+    .next-step {
+      background: #f0f9ff;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: left;
+    }
+
+    .next-step .label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .next-step p {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    .btn-session {
+      display: block;
+      background: #0a0a0a;
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px 20px;
+      border-radius: 10px;
+      margin-top: 14px;
+      transition: background 0.15s;
+    }
+
+    .btn-session:hover { background: #222; }
+
+    @media (max-width: 480px) {
+      .card { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <div class="icon">✓</div>
+
+    <h1>受け取り完了です！</h1>
+    <p class="sub">登録ありがとうございます。<br>チェックリストを今すぐ確認してください。</p>
+
+    <a class="btn-dl" href="lead-magnet.html" target="_blank">
+      📋 チェックリストを開く
+    </a>
+
+    <a class="btn-back" href="index.html">
+      ← LPに戻る（動画を見る）
+    </a>
+
+    <hr class="divider">
+
+    <div class="next-step">
+      <p class="label">次のステップ</p>
+      <p>チェックリストを確認したら、Claude Code体験セッションで実際にAIエージェントを動かしてみてください。<br>90分・個別Zoom・¥5,000（税込）</p>
+      <a class="btn-session" href="index.html#main-cta-btn">
+        体験セッションを申し込む →
+      </a>
+    </div>
+
+  </div>
+</body>
+</html>

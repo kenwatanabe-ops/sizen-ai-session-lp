@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIエージェントで自動化できる業務チェックリスト｜SIZEN</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --gray: #6b7280;
+      --light: #f4f4f5;
+      --accent: #2563eb;
+      --gold: #d97706;
+      --border: #e5e7eb;
+      --green: #16a34a;
+      --max-w: 640px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.7;
+      font-size: 15px;
+      padding: 32px 20px 60px;
+    }
+
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    /* ヘッダー */
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid var(--black);
+    }
+
+    .header .brand {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .header .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 3px 12px;
+      border-radius: 100px;
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      font-size: clamp(20px, 4vw, 26px);
+      font-weight: 900;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+
+    .header h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .header .sub {
+      color: var(--gray);
+      font-size: 13px;
+    }
+
+    /* スコアバー */
+    .score-bar {
+      background: var(--light);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .score-bar .label {
+      font-size: 13px;
+      color: var(--gray);
+      font-weight: 600;
+    }
+
+    .score-bar .count {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .score-bar .count span {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray);
+    }
+
+    /* チェックリスト */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .check-item:hover {
+      border-color: var(--accent);
+    }
+
+    .check-item.checked {
+      border-color: var(--accent);
+      background: #eff6ff;
+    }
+
+    .check-item input[type="checkbox"] {
+      display: none;
+    }
+
+    .check-icon {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .check-item.checked .check-icon {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .check-icon::after {
+      content: '';
+      display: none;
+      width: 6px;
+      height: 10px;
+      border: 2px solid white;
+      border-top: none;
+      border-left: none;
+      transform: rotate(45deg) translateY(-1px);
+    }
+
+    .check-item.checked .check-icon::after {
+      display: block;
+    }
+
+    .check-text {
+      flex: 1;
+    }
+
+    .check-text .main {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .check-text .sub {
+      font-size: 12px;
+      color: var(--gray);
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    .check-level {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 100px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      margin-top: 3px;
+    }
+
+    .level-high { background: #dcfce7; color: #15803d; }
+    .level-mid  { background: #fef9c3; color: #854d0e; }
+    .level-low  { background: #f3f4f6; color: var(--gray); }
+
+    /* 診断結果 */
+    .result-box {
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 28px;
+      border: 2px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .result-box.result-low  { border-color: #e5e7eb; background: #f9fafb; }
+    .result-box.result-mid  { border-color: #fde68a; background: #fffbeb; }
+    .result-box.result-high { border-color: var(--accent); background: #eff6ff; }
+
+    .result-box .result-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .result-box .result-desc {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* CTA */
+    .cta-block {
+      background: var(--black);
+      border-radius: 14px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .cta-block .cta-title {
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .cta-block .cta-sub {
+      color: rgba(255,255,255,0.55);
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn-cta {
+      display: block;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 14px 28px;
+      border-radius: 10px;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+      transition: background 0.15s;
+    }
+
+    .btn-cta:hover { background: #1d4ed8; }
+
+    .cta-block .price {
+      color: #fbbf24;
+      font-size: 20px;
+      font-weight: 900;
+      display: inline;
+    }
+
+    /* フッター */
+    .footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 11px;
+      color: var(--gray);
+    }
+
+    /* 印刷最適化 */
+    @media print {
+      body { padding: 0; }
+      .cta-block { display: none; }
+      .btn-cta { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .check-level { display: none; }
+      .score-bar { flex-direction: column; align-items: flex-start; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- ヘッダー -->
+    <div class="header">
+      <p class="brand">SIZEN × Claude Code</p>
+      <span class="badge">無料チェックリスト</span>
+      <h1>あなたの業務で<br><em>AIエージェント化できる場所</em>を<br>診断する10のチェックリスト</h1>
+      <p class="sub">当てはまる項目にチェックを入れてください（所要時間：約3分）</p>
+    </div>
+
+    <!-- スコアバー -->
+    <div class="score-bar">
+      <div class="label">チェック済み項目数</div>
+      <div>
+        <span class="count" id="score-count">0</span>
+        <span class="count"><span>/ 10</span></span>
+      </div>
+    </div>
+
+    <!-- チェックリスト -->
+    <div class="checklist" id="checklist">
+
+      <label class="check-item" data-index="0">
+        <input type="checkbox" onchange="updateScore()">
+        <div class="check-icon"></div>
+        <div class="check-text">
+          <div class="main">同じ内容のメールを毎週・毎月送っている</div>
+          <div class="sub">定型返信・リマインド・報告メール・請求連絡など</div>
+        </div>
+        <span class="check-level level-high">今すぐ</span>
+      </label>
+
+      <label class="check-item" data-index="1">
+        <input type="checkbox" onchange="updateScore()">
+        <div class="check-icon"></div>
+        <div class="check-text">
+          <div class="main">データを複数のツール間で手でコピー・転記している</div>
+          <div class="sub">スプレッドシート→別シート、フォーム回答→CRM、など</div>
+        </div>
+        <span class="check-level level-high">今すぐ</span>
+      </label>
+
+      <label class="check-item" data-index="2">
+        <input type="checkbox" onchange="updateScore()">
+        <div class="check-icon"></div>
+        <div class="check-text">
+          <div class="main">競合・業界のリサーチを毎週自分でやっている</div>
+          <div class="sub">SNS巡回・ニュースサイト確認・価格調査など</div>
+        </div>
+        <span class="check-level level-high">今すぐ</span>
+      </label>
+
+      <label class="check-item" data-index="3">
+        <input type="checkbox" onchange="updateScore()">
+        <div class="check-icon"></div>
+        <div class="check-text">
+          <div class="main">レポート・まとめ・提案書のたたき台を毎回ゼロから作っている</div>
+          <div class="sub">日報・週報・議事録・企画書の初稿など</div>
+        </div>
+        <span class="check-level level-high">今すぐ</span>
+      </label>
+
+      <label class="check-item" data-index="4">
+        <input type="checkbox" onchange="updateScore()">
+        <div class="check-icon"></div>
+        <div class="check-text">
+          <div class="main">SNS・ブログ・ニュースレターの文章を毎回ゼロから書いている</div>
+          <div class="sub">投稿・記事・メルマガ・広告コピーなど</div>
+        </div>
+        <span class="check-level level-high">今すぐ</span>
+      </label>
+
+      <label class="check-item" data-index="5">
+        <input type="checkbox" onchange="updateScore()">
+        <div class="check-icon"></div>
+        <div class="check-text">
+          <div class="main">会議・商談・打ち合わせの内容を自分でメモ・整理している</div>
+          <div class="sub">議事録、アクションアイテムの整理、共有用サマリーなど</div>
+        </div>
+        <span class="check-level level-mid">工夫次第</span>
+      </label>
+
+      <label class="check-item" data-index="6">
+        <input type="checkbox" onchange="updateScore()">
+        <div class="check-icon"></div>
+        <div class="check-text">
+          <div class="main">新しいリード・見込み客の情報を手で調べてリストアップしている</div>
+          <div class="sub">企業・人物調査、リスト作成、営業先のスクリーニングなど</div>
+        </div>
+        <span class="check-level level-mid">工夫次第</span>
+      </label>
+
+      <label class="check-item" data-index="7">
+        <input type="checkbox" onchange="updateScore()">
+        <div class="check-icon"></div>
+        <div class="check-text">
+          <div class="main">定期的に同じ形式の資料を繰り返し作っている</div>
+          <div class="sub">請求書・見積書・分析シート・月次報告など</div>
+        </div>
+        <span class="check-level level-high">今すぐ</span>
+      </label>
+
+      <label class="check-item" data-index="8">
+        <input type="checkbox" onchange="updateScore()">
+        <div class="check-icon"></div>
+        <div class="check-text">
+          <div class="main">問い合わせ・カスタマーサポート対応に時間をとられている</div>
+          <div class="sub">よくある質問への返信・FAQの更新・1次対応など</div>
+        </div>
+        <span class="check-level level-mid">工夫次第</span>
+      </label>
+
+      <label class="check-item" data-index="9">
+        <input type="checkbox" onchange="updateScore()">
+        <div class="check-icon"></div>
+        <div class="check-text">
+          <div class="main">アイデア出し・企画・ブレストに時間をかけている</div>
+          <div class="sub">新規施策の発散、キャッチコピー案出し、コンテンツ企画など</div>
+        </div>
+        <span class="check-level level-mid">工夫次第</span>
+      </label>
+
+    </div>
+
+    <!-- 診断結果 -->
+    <div class="result-box result-low" id="result-box">
+      <div class="result-title" id="result-title">▼ チェックを入れると診断結果が表示されます</div>
+      <div class="result-desc" id="result-desc">上の10項目に、あなたの業務で当てはまるものをチェックしてください。</div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-block">
+      <p class="cta-title">チェックした業務を、<br>実際にAIエージェントで自動化する体験ができます</p>
+      <p class="cta-sub">90分・個別Zoom・Claude Code使用</p>
+      <a class="btn-cta" href="index.html#main-cta-btn">
+        体験セッションを申し込む →
+      </a>
+      <p style="color:rgba(255,255,255,0.5);font-size:12px;">
+        <span class="price">¥5,000</span>（税込）/ 残り3席
+      </p>
+    </div>
+
+    <div class="footer">
+      © 2026 SIZEN Inc. — このチェックリストはAI活用体験セッションの参考資料です
+    </div>
+
+  </div>
+
+  <script>
+    function updateScore() {
+      var items = document.querySelectorAll('.check-item');
+      var count = 0;
+
+      items.forEach(function(item) {
+        var cb = item.querySelector('input[type="checkbox"]');
+        if (cb.checked) {
+          count++;
+          item.classList.add('checked');
+        } else {
+          item.classList.remove('checked');
+        }
+      });
+
+      document.getElementById('score-count').textContent = count;
+
+      var box   = document.getElementById('result-box');
+      var title = document.getElementById('result-title');
+      var desc  = document.getElementById('result-desc');
+
+      if (count === 0) {
+        box.className = 'result-box result-low';
+        title.textContent = '▼ チェックを入れると診断結果が表示されます';
+        desc.textContent  = '上の10項目に、あなたの業務で当てはまるものをチェックしてください。';
+      } else if (count <= 3) {
+        box.className = 'result-box result-low';
+        title.textContent = '診断結果：AIの恩恵をまだ受けられていない状態です';
+        desc.textContent  = count + '個チェックされました。AI活用に取り組み始めれば、まだまだ改善の余地があります。まず1つの業務からAIエージェントを試してみることをお勧めします。';
+      } else if (count <= 6) {
+        box.className = 'result-box result-mid';
+        title.textContent = '診断結果：AIエージェント化のポテンシャルが高い状態です';
+        desc.textContent  = count + '個チェックされました。チェックした業務の多くを、AIエージェントで自動化または大幅に省力化できます。正しい使い方を学ぶだけで、週に数時間〜十数時間の削減が見込めます。';
+      } else {
+        box.className = 'result-box result-high';
+        title.textContent = '診断結果：AIエージェントで大きく変われる状態です';
+        desc.textContent  = count + '個チェックされました。チェックした業務をAIエージェントに任せられれば、月に数十時間の削減が可能です。「AIを使う人」から「AIを動かす人」へ。90分のセッションで、その第一歩を踏み出してください。';
+      }
+    }
+  </script>
+</body>
+</html>
